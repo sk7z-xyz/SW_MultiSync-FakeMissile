@@ -5,13 +5,17 @@ rem (tests\integration\test_fakemissile.cpp includes CORE_ROOT\src\hook\pluginho
 rem checkout, so it is kept apart from test.bat, which runs without one.
 rem usage: tests\integration\run.bat [CORE_ROOT] [WEBMAP_DLL]
 rem   CORE_ROOT   the SW_MultiSync checkout (its src\ folder is used). If omitted, the environment variable CORE_ROOT is used.
-rem   WEBMAP_DLL  a WebMap DLL to load. If omitted, webmap.dll is built from CORE_ROOT\plugins\webmap into build\integration.
+rem   WEBMAP_DLL  the WebMap DLL to load (build\plugins\webmap.dll of an SW_MultiSync-WebMap checkout). If omitted,
+rem               the environment variable WEBMAP_DLL is used.
 for %%I in ("%~dp0..\..") do set "ROOT=%%~fI\"
 set "OUT=%ROOT%build\integration"
 if not "%~1"=="" set "CORE_ROOT=%~1"
 if "%CORE_ROOT%"=="" goto :need_core
 if not exist "%CORE_ROOT%\src\hook\pluginhost.h" goto :bad_core
-set "WEBMAP=%~2"
+set "WEBMAP=%WEBMAP_DLL%"
+if not "%~2"=="" set "WEBMAP=%~2"
+if "%WEBMAP%"=="" goto :need_webmap
+if not exist "%WEBMAP%" goto :need_webmap
 set "FM_DLL=%ROOT%build\plugins\fakemissile.dll"
 
 rem The host side (CORE_ROOT) and the FakeMissile DLL must use the same SDK headers. The DLL uses vendor\multisync,
@@ -32,12 +36,6 @@ if errorlevel 1 goto :no_vs
 if not exist "%OUT%" mkdir "%OUT%"
 set "CL_OPT=/nologo /std:c++17 /O2 /EHsc /W3 /utf-8 /D_CRT_SECURE_NO_WARNINGS"
 
-if not "%WEBMAP%"=="" goto :have_webmap
-echo === webmap.dll from CORE_ROOT\plugins\webmap ===
-cl %CL_OPT% /LD /DSWPLUGIN_BUILD_DLL /DSWPLUGIN_GUI_BUILD_DLL /Fe:"%OUT%\webmap.dll" /Fo:"%OUT%\\" "%CORE_ROOT%\plugins\webmap\webmap.cpp" "%CORE_ROOT%\plugins\webmap\webmap_gui.cpp" /link /IMPLIB:"%OUT%\webmap.lib" kernel32.lib user32.lib gdi32.lib comctl32.lib ole32.lib
-if errorlevel 1 goto :fail
-set "WEBMAP=%OUT%\webmap.dll"
-:have_webmap
 
 rem The host header comes from CORE_ROOT (first on the include path). fake_orders_api.h is the vendor copy and
 rem finds swplugin.h through the same path, so this unit has only one version of each header.
@@ -49,6 +47,11 @@ if errorlevel 1 goto :fail
 
 echo === integration: all passed ===
 exit /b 0
+
+:need_webmap
+echo WEBMAP_DLL is not set or not found: "%WEBMAP%". Build SW_MultiSync-WebMap and give its build\plugins\webmap.dll
+echo as the second argument, or set the environment variable WEBMAP_DLL.
+exit /b 2
 
 :need_core
 echo CORE_ROOT is not set. Give the SW_MultiSync checkout as the first argument, or set the environment variable CORE_ROOT.

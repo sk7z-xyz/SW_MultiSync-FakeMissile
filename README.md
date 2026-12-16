@@ -29,10 +29,10 @@ test.bat
 本体と WebMap の実 DLL を読み込む互換テストは、本体のチェックアウトが必要なため別です。
 
 ```bat
-tests\integration\run.bat D:\path\to\SW_MultiSync
+tests\integration\run.bat D:\path\to\SW_MultiSync D:\path\to\SW_MultiSync-WebMap\build\plugins\webmap.dll
 ```
 
-本体のフォルダーを `CORE_ROOT` として渡すか、環境変数 `CORE_ROOT` を設定します。WebMap の DLL は、指定がなければ本体の `plugins\webmap` から `build\integration\` に作ります。
+本体のフォルダーを `CORE_ROOT` として渡すか、環境変数 `CORE_ROOT` を設定します。WebMap の DLL は、SW_MultiSync-WebMap でビルドした `build\plugins\webmap.dll` を2つ目の引数か環境変数 `WEBMAP_DLL` で渡します（必須）。
 
 ## 置き方
 
