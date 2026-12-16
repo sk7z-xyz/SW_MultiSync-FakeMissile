@@ -8,8 +8,8 @@
 #include <iterator>
 #include <string>
 #include <vector>
-#include "../../src/hook/pluginhost.h"
-#include "../../plugins/webmap/fake_orders_api.h"
+#include "hook/pluginhost.h"
+#include "fake_orders_api.h"
 
 namespace {
 struct Module {

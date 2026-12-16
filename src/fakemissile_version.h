@@ -1,5 +1,5 @@
 #pragma once
-#include "../../src/pluginapi/swplugin.h"
+#include "swplugin.h"
 
 namespace fakemissile {
 inline constexpr SwVersion version{sizeof(SwVersion), 1, 1, 0};

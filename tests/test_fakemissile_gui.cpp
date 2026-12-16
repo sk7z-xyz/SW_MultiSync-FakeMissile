@@ -4,8 +4,8 @@
 #include <vector>
 #include <cstdio>
 #include <cstdlib>
-#include "../../plugins/fakemissile/fakemissile_gui_logic.h"
-#include "../../src/gui/ui_dispatch.h"
+#include "fakemissile_gui_logic.h"
+#include "ui_dispatch.h"
 #include "test_desktop.h"   // the test windows run on a desktop of their own (see there)
 
 using namespace fakemissile_gui;

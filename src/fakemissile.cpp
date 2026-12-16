@@ -10,8 +10,8 @@
 #include <set>
 #include <string>
 #include <vector>
-#include "../../src/pluginapi/swplugin.h"
-#include "../webmap/fake_orders_api.h"
+#include "swplugin.h"
+#include "fake_orders_api.h"
 
 #include "fakemissile_gui_logic.h"
 

@@ -1,0 +1,4 @@
+* text=auto
+*.bat text eol=crlf
+*.sha256 text eol=lf
+*.ico binary

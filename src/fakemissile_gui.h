@@ -1,5 +1,5 @@
 #pragma once
-#include "../../src/pluginapi/swplugin_gui.h"
+#include "swplugin_gui.h"
 
 namespace fakemissile_gui {
 enum Item {

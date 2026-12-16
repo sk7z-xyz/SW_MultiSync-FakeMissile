@@ -6,8 +6,8 @@
 #include <windows.h>
 #include <cstdio>
 #include <cstring>
-#include "../../src/pluginapi/swplugin.h"
-#include "../../src/pluginapi/swplugin_gui.h"
+#include "swplugin.h"
+#include "swplugin_gui.h"
 
 int main(int argc, char** argv) {
     int fails = 0, checked = 0;

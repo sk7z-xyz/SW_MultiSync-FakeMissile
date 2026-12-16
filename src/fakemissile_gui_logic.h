@@ -5,7 +5,7 @@
 #include <string_view>
 #include "fakemissile_settings.h"
 #include "fakemissile_gui.h"
-#include "../../src/common/json.h"
+#include "json.h"
 
 namespace fakemissile_gui {
 using namespace fakemissile;
