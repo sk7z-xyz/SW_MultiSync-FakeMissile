@@ -37,5 +37,5 @@ tests\integration\run.bat D:\path\to\SW_MultiSync
 ## 置き方
 
 - 本体の `plugins\fakemissile.dll`（サーバー側）と、設定の `plugins\fakemissile.ini`。
-- GUI の専用画面を使う場合は、同じ製品版の DLL を GUI の `plugins\` にも置きます（サーバーと GUI の製品版は完全一致が必要です）。
+- GUI の専用画面を使う場合は、同じ major.minor の DLL を GUI の `plugins\` にも置きます（サーバーと GUI の製品版は major.minor の一致が必要です。patch は違ってよい）。
 - 標準の配布 ZIP には含まれません。

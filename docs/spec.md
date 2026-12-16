@@ -10,7 +10,7 @@ SW_MultiSync 本体のサーバー側プラグイン FakeMissile の仕様です
 - GUI ABI **1.0** の画面入口 `swplugin_gui_init` を持ちます。
 - 必須依存: `webmap >= 1.0.0`。初期化で表 `webmap.fake_orders` **1.0.0** の版と表サイズを検査します。
 - 公開する入口: `swplugin_describe`、`swplugin_init`、`swplugin_config_table`、`swplugin_gui_init`。
-- 置き場所: 本体の `plugins\fakemissile.dll`（サーバー側）。設定は `plugins\fakemissile.ini` に保存されます。GUI の専用画面を使う場合は、同じ製品版の DLL を GUI 実行ファイルの `plugins\` にも置きます。サーバーと GUI の製品版は完全一致が必要です。
+- 置き場所: 本体の `plugins\fakemissile.dll`（サーバー側）。設定は `plugins\fakemissile.ini` に保存されます。GUI の専用画面を使う場合は、同じ major.minor の DLL を GUI 実行ファイルの `plugins\` にも置きます。サーバーと GUI の製品版は major.minor の一致が必要です（patch は違ってよい）。
 - 標準配布 ZIP には含まれません。
 
 ## 2. 設定
