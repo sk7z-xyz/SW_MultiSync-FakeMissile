@@ -1,6 +1,6 @@
 # FakeMissile 仕様
 
-SW_MultiSync 本体のサーバー側プラグイン FakeMissile の仕様です。出典は本体リポジトリ（ブランチ `feat/plugin-split`、コミット `c9ab2faeb61a691627d55c078a16eaba30abc17b`）の `plugin-api.md`（WebMap 節と見え方ルール節）、`ipc-protocol.md`（`appearanceStats`）と、このリポジトリの `src/fakemissile_settings.h`・`src/fakemissile.cpp`・`src/fakemissile_version.h` です。設定値と状態の名前は、食い違った場合にこのリポジトリのコードを正とします。
+SW_MultiSync 本体のサーバー側プラグイン FakeMissile の仕様です。出典は本体リポジトリ（ブランチ `feat/plugin-split`、コミット `1208c0bd151da6392270d3fb3cc38d43d4f12c44`）の `plugin-api.md`（WebMap 節と見え方ルール節）、`ipc-protocol.md`（`appearanceStats`）と、このリポジトリの `src/fakemissile_settings.h`・`src/fakemissile.cpp`・`src/fakemissile_version.h` です。設定値と状態の名前は、食い違った場合にこのリポジトリのコードを正とします。
 
 ## 1. 概要と依存
 

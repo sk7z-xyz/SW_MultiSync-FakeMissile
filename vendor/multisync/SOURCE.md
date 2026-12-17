@@ -1,6 +1,6 @@
 # vendor/multisync の出典
 
-ここにあるファイルは、SW_MultiSync 本体のリポジトリ（ブランチ `feat/plugin-split`、コミット `8f2eb2b04499ae483b78ecba3875f91c5b0136a5`）から、バイト単位で同じものを写したものです。改行は LF のままです。直さないでください。更新するときは本体の版を取り直し、このファイルの SHA-256 も書き直します。
+ここにあるファイルは、SW_MultiSync 本体のリポジトリ（ブランチ `feat/plugin-split`、コミット `a30f76714976cce84d5c7bef153f483e2e79a5f8`）から、バイト単位で同じものを写したものです。改行は LF のままです。直さないでください。更新するときは本体の版を取り直し、このファイルの SHA-256 も書き直します。
 
 ABI の版: サーバー ABI 1.1（`SWPLUGIN_ABI_MAJOR 1` / `SWPLUGIN_ABI_MINOR 1`）、GUI ABI 1.0（`SWPLUGIN_GUI_ABI_MAJOR 1` / `SWPLUGIN_GUI_ABI_MINOR 0`）。
 
