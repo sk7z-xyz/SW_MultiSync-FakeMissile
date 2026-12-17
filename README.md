@@ -32,6 +32,8 @@ test.bat
 tests\integration\run.bat D:\path\to\SW_MultiSync D:\path\to\SW_MultiSync-WebMap\build\plugins\webmap.dll
 ```
 
+同じ run.bat は、本体の `src\hook\dllmain.cpp` から作った実物の `swhook.dll` で、設定と IPC の検査（`tests\integration\test_fakemissile_ipc.cpp`）も行います。この検査は 127.0.0.1 の `28440` を使うので、そのポートを空けてください。
+
 本体のフォルダーを `CORE_ROOT` として渡すか、環境変数 `CORE_ROOT` を設定します。WebMap の DLL は、SW_MultiSync-WebMap でビルドした `build\plugins\webmap.dll` を2つ目の引数か環境変数 `WEBMAP_DLL` で渡します（必須）。
 
 ## 置き方

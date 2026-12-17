@@ -24,13 +24,13 @@ echo === test_plugin_versions: server and screen versions ===
 cl %CL_OPT% /I "%ROOT%vendor\multisync" /Fe:"%TESTOUT%\test_plugin_versions.exe" /Fo:"%TESTOUT%\\" "%ROOT%tests\test_plugin_versions.cpp"
 if errorlevel 1 goto :fail
 "%TESTOUT%\test_plugin_versions.exe" "%DLL%"
-if errorlevel 1 set "FAIL=1"
+if %errorlevel% neq 0 set "FAIL=1"
 
 echo === test_fakemissile_gui: screen state, layout and operations ===
 cl %CL_OPT% /I "%ROOT%src" /I "%ROOT%vendor\multisync" /I "%ROOT%vendor\multisync\test" /Fe:"%TESTOUT%\test_fakemissile_gui.exe" /Fo:"%TESTOUT%\\" "%ROOT%tests\test_fakemissile_gui.cpp" /link kernel32.lib user32.lib gdi32.lib comctl32.lib
 if errorlevel 1 goto :fail
 "%TESTOUT%\test_fakemissile_gui.exe" "%DLL%"
-if errorlevel 1 set "FAIL=1"
+if %errorlevel% neq 0 set "FAIL=1"
 
 if "%FAIL%"=="1" goto :fail
 echo === test.bat: all passed ===

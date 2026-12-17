@@ -1,7 +1,9 @@
 @echo off
 setlocal EnableExtensions
 rem Compatibility test: loads a WebMap DLL and this FakeMissile DLL into the SW_MultiSync host code
-rem (tests\integration\test_fakemissile.cpp includes CORE_ROOT\src\hook\pluginhost.h). It needs a SW_MultiSync
+rem (tests\integration\test_fakemissile.cpp includes CORE_ROOT\src\hook\pluginhost.h), then runs the config and
+rem IPC checks through the real swhook.dll built from CORE_ROOT\src\hook\dllmain.cpp
+rem (tests\integration\test_fakemissile_ipc.cpp, IPC on 127.0.0.1:28440). It needs a SW_MultiSync
 rem checkout, so it is kept apart from test.bat, which runs without one.
 rem usage: tests\integration\run.bat [CORE_ROOT] [WEBMAP_DLL]
 rem   CORE_ROOT   the SW_MultiSync checkout (its src\ folder is used). If omitted, the environment variable CORE_ROOT is used.
@@ -43,7 +45,35 @@ echo === test_fakemissile: WebMap and FakeMissile through the SW_MultiSync host 
 cl %CL_OPT% /I "%CORE_ROOT%\src" /I "%CORE_ROOT%\src\pluginapi" /I "%ROOT%vendor\webmap" /Fe:"%OUT%\test_fakemissile.exe" /Fo:"%OUT%\\" "%ROOT%tests\integration\test_fakemissile.cpp" /link ws2_32.lib
 if errorlevel 1 goto :fail
 "%OUT%\test_fakemissile.exe" "%WEBMAP%" "%FM_DLL%" "%OUT%\fakemissile-test.ini"
-if errorlevel 1 goto :fail
+rem A crash gives a negative exit code, which "if errorlevel 1" would miss.
+if %errorlevel% neq 0 goto :fail
+
+echo === test_fakemissile_ipc: config and IPC through the real swhook.dll ===
+set "IPC_PORT=28440"
+set "CASE=%OUT%\fakemissile-ipc"
+cl %CL_OPT% /c /Fo:"%OUT%\dllmain.obj" "%CORE_ROOT%\src\hook\dllmain.cpp"
+if %errorlevel% neq 0 goto :fail
+link /NOLOGO /DLL /OUT:"%OUT%\swhook.dll" /IMPLIB:"%OUT%\swhook.lib" "%OUT%\dllmain.obj" kernel32.lib user32.lib ws2_32.lib ole32.lib
+if %errorlevel% neq 0 goto :fail
+cl %CL_OPT% /I "%CORE_ROOT%\src" /Fe:"%OUT%\test_fakemissile_ipc.exe" /Fo:"%OUT%\\" "%ROOT%tests\integration\test_fakemissile_ipc.cpp" /link ws2_32.lib
+if %errorlevel% neq 0 goto :fail
+rem A fresh case folder each run: the real host, both plug-in DLLs, and a swhook.ini that uses only the test port.
+if exist "%CASE%" rmdir /s /q "%CASE%"
+mkdir "%CASE%\plugins"
+if %errorlevel% neq 0 goto :fail
+copy /y "%OUT%\swhook.dll" "%CASE%\swhook.dll" >nul
+if %errorlevel% neq 0 goto :fail
+copy /y "%WEBMAP%" "%CASE%\plugins\webmap.dll" >nul
+if %errorlevel% neq 0 goto :fail
+copy /y "%FM_DLL%" "%CASE%\plugins\fakemissile.dll" >nul
+if %errorlevel% neq 0 goto :fail
+> "%CASE%\swhook.ini" echo ipcPort=%IPC_PORT%
+>> "%CASE%\swhook.ini" echo pluginsEnabled=1
+>> "%CASE%\swhook.ini" echo capture=0
+>> "%CASE%\swhook.ini" echo log=0
+"%OUT%\test_fakemissile_ipc.exe" "%CASE%\swhook.dll" %IPC_PORT% "%CASE%"
+rem A crash gives a negative exit code, which "if errorlevel 1" would miss.
+if %errorlevel% neq 0 goto :fail
 
 echo === integration: all passed ===
 exit /b 0
