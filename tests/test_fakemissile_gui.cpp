@@ -224,9 +224,9 @@ struct Gui {
         if (!init || !describe) return false;
         SwPluginInfo info{}; info.size = sizeof info; api.size = sizeof api;
         bool ok = describe(&info) == SWPLUGIN_OK && init(&api) == SWPLUGIN_OK;
-        check(ok && info.version.major == 1 && info.version.minor == 1 && info.version.patch == 0 &&
+        check(ok && info.version.major == 1 && info.version.minor == 0 && info.version.patch == 0 &&
             api.plugin_version.major == info.version.major && api.plugin_version.minor == info.version.minor &&
-            api.plugin_version.patch == info.version.patch, "server and GUI product version 1.1.0");
+            api.plugin_version.patch == info.version.patch, "server and GUI product version 1.0.0");
         return ok;
     }
     int scale(int n) const { return MulDiv(n, dpi, 96); }

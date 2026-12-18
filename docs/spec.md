@@ -5,7 +5,7 @@ SW_MultiSync 本体のサーバー側プラグイン FakeMissile の仕様です
 ## 1. 概要と依存
 
 - 役割: WebMap が提供する命令表 `webmap.fake_orders` を読み、命令を受けたミサイルの見え方（追従・船下待機・待機位置）を規則として登録します。
-- 製品版 **1.1.0**、プラグイン ID **`fakemissile`**。
+- 製品版 **1.0.0**、プラグイン ID **`fakemissile`**。
 - サーバー ABI **1.1**（`required_minor = 1`）と `SWPLUGIN_CAP_APPEARANCE` を使います。
 - GUI ABI **1.0** の画面入口 `swplugin_gui_init` を持ちます。
 - 必須依存: `webmap >= 1.0.0`。初期化で表 `webmap.fake_orders` **1.0.0** の版と表サイズを検査します。
@@ -87,13 +87,13 @@ WebMap の表は、受理した束ごとに次の三つの一覧を持ちます�
 
 - 表がない・版が合わない場合、FakeMissile は一つも規則を登録せず、命令も受け取りません。WebMap 側の位置の投入には影響しません。
 - 表が読めるが、まだ命令を受理していない場合は、`providerState = ready`、`orderState = waiting` で、規則は登録しません。
-- 注意: 初期化の失敗メッセージ（`fakemissile.cpp` の表の見つからない場合）は「WebMap 1.1.0 以降を配置してください」と書いています。宣言上の必須版は `webmap >= 1.0.0` で、表の版は 1.0.0 です。メッセージの版は実際の要件と食い違うため、直すべき箇所として記録しています（報告を参照）。
+- 初期化の失敗メッセージ（`fakemissile.cpp` の表の見つからない場合）は「WebMap 1.0.0 以降を配置してください」です。宣言上の必須版 `webmap >= 1.0.0` と、表の版 1.0.0 に合わせています。
 
 ## 7. 関係するファイル
 
 - `src/fakemissile.cpp`: 命令の受理、選び方、規則の登録と解除、状態の出力、初期化。
 - `src/fakemissile_settings.h`: 設定の表（キー、型、既定値、範囲）。
-- `src/fakemissile_version.h`: 製品版（1.1.0）と ID。
+- `src/fakemissile_version.h`: 製品版（1.0.0）と ID。
 - `src/fakemissile_gui.cpp`・`src/fakemissile_gui_logic.h`: 専用画面。
 - `vendor/webmap/fake_orders_api.h`: 命令表の宣言（正本は WebMap 側）。
 - `vendor/multisync/`: 本体の公開ヘッダーの写し（出典は `vendor/multisync/SOURCE.md`）。

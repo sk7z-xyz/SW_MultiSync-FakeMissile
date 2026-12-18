@@ -6,6 +6,7 @@ set "ROOT=%~dp0"
 set "OUT=%ROOT%build"
 set "VS=C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools"
 if not exist "%VS%\VC\Auxiliary\Build\vcvars64.bat" set "VS=C:\Program Files\Microsoft Visual Studio\2022\Community"
+if not exist "%VS%\VC\Auxiliary\Build\vcvars64.bat" for /f "usebackq delims=" %%I in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS=%%I"
 rem vcvars64 tries vswhere.exe (not on PATH here) before its fixed-path fallback; hide that noise.
 call "%VS%\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
 if errorlevel 1 goto :no_vs

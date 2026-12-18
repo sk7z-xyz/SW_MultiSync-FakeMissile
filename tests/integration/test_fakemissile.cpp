@@ -65,7 +65,7 @@ bool load_module(pluginhost::Host& host, Module& module, const char* path,
         dep.minimum = { input.minimum_version.major, input.minimum_version.minor, input.minimum_version.patch };
         dep.optional = (input.flags & SWPLUGIN_DEP_OPTIONAL) != 0;
         if (dep.id == "webmap" && metadata.id == "fakemissile") {
-            dep.resolved = true; dep.actualVersion = "1.2.0";
+            dep.resolved = true; dep.actualVersion = "1.0.0";
         }
         metadata.dependencies.push_back(std::move(dep));
     }
@@ -149,14 +149,14 @@ int main(int argc, char** argv) {
     pluginhost::Metadata webmap, fake;
     const bool webmapLoaded = load_module(host, webmapModule, argv[1], webmapIni, webmap);
     check(webmapLoaded &&
-          webmap.id == "webmap" && webmap.versionText == "1.2.0" && webmap.requiredMinor == 0,
-          "WebMap 1.2.0 loads with server ABI 1.0 and publishes fake_orders");
+          webmap.id == "webmap" && webmap.versionText == "1.0.0" && webmap.requiredMinor == 0,
+          "WebMap 1.0.0 loads with server ABI 1.0 and publishes fake_orders");
     const bool fakeLoaded = load_module(host, fakeModule, argv[2], fakeIni, fake);
     check(fakeLoaded &&
-          fake.id == "fakemissile" && fake.versionText == "1.1.0" && fake.requiredMinor == 1 &&
+          fake.id == "fakemissile" && fake.versionText == "1.0.0" && fake.requiredMinor == 1 &&
           fake.dependencies.size() == 1 && fake.dependencies[0].id == "webmap" &&
           fake.dependencies[0].minimum.major == 1 && fake.dependencies[0].minimum.minor == 0,
-          "FakeMissile 1.1.0 declares ABI 1.1 and required webmap >= 1.0.0");
+          "FakeMissile 1.0.0 declares ABI 1.1 and required webmap >= 1.0.0");
     if (!webmapLoaded || !fakeLoaded || host.slots.size() != 2) {
         std::puts("RESULT: FAIL (plugin load)"); return 2;
     }

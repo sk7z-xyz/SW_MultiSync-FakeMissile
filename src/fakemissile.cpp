@@ -50,7 +50,7 @@ SwText text(const char* s) { return SwText{ sizeof(SwText), (uint32_t)std::strle
 void log_interface_failure(const SwHostApi* host, SwResult result) {
     if (!host || !host->log) return;
     const char* message = result == SWPLUGIN_E_NOT_FOUND ?
-        "FakeMissile: 必須表 webmap.fake_orders v1.0.0 が見つかりません。WebMap 1.1.0 以降を配置してください。" :
+        "FakeMissile: 必須表 webmap.fake_orders v1.0.0 が見つかりません。WebMap 1.0.0 以降を配置してください。" :
         "FakeMissile: 必須表 webmap.fake_orders v1.0.0 の版または ABI サイズが一致しません。";
     SwText value = text(message); host->log(host->host_context, SWPLUGIN_LOG_ERROR, &value);
 }

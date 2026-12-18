@@ -3,7 +3,7 @@
 SW_MultiSync（Stormworks 専用サーバーの同期改善ツール）の、FakeMissile プラグインです。WebMap が提供する命令表を読み、命令を受けたミサイルの見え方（追従・船下待機・待機位置）を規則として登録します。
 
 - 仕様: [docs/spec.md](docs/spec.md)
-- 製品版 1.1.0、プラグイン ID `fakemissile`。サーバー ABI 1.1、GUI ABI 1.0。
+- 製品版 1.0.0、プラグイン ID `fakemissile`。サーバー ABI 1.1、GUI ABI 1.0。
 - 必須依存: `webmap >= 1.0.0` と、表 `webmap.fake_orders` 1.0.0。
 
 ## 本体との関係
